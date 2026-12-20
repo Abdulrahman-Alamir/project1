@@ -4,10 +4,39 @@ GET http://localhost:8080
 GET http://localhost:8080/api/v1/software_engineer
 
 ###
+GET http://localhost:8080/api/v1/software_engineer
+
+###
 POST http://localhost:8080/api/v1/software_engineer
 Content-Type: application/json
 
 {
-  "name": "soso",
-  "track": "med"
+  "name": "Ali",
+  "track": "Backend"
 }
+### 404 Not Found
+GET http://localhost:8080/api/v1/software_engineer/9999
+
+### 400 Validation Error (empty fields)
+POST http://localhost:8080/api/v1/software_engineer
+Content-Type: application/json
+
+{
+  "name": "",
+  "track": ""
+}
+
+### 201 Created (second record)
+POST http://localhost:8080/api/v1/software_engineer
+Content-Type: application/json
+
+{
+  "name": "Omar",
+  "track": "Backend"
+}
+
+### GET BY ID
+GET http://localhost:8080/api/v1/software_engineer/2
+
+### GET NOT FOUND
+GET http://localhost:8080/api/v1/software_engineer/9999
