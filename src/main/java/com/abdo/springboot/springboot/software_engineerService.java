@@ -20,5 +20,19 @@ public class software_engineerService {
         return softwareEngineerRepository.findAll();
     }
 
+    public softwareengineer_Response createengineer(software_Request request){
+        software_engineer entity = new software_engineer();
+        entity.setName(request.name());
+        entity.setTrack(request.track());
 
-}
+        software_engineer saved = softwareEngineerRepository.save(entity);
+        return new softwareengineer_Response(saved.getId(),saved.getName(),saved.getTrack());
+    }
+
+    public softwareengineer_Response getEngineerById(Integer id) {
+        software_engineer entity = softwareEngineerRepository.findById(id)
+                .orElseThrow(() -> new softwareengineer_notfound("Engineer not found with id: " + id));
+
+        return new softwareengineer_Response(entity.getId(), entity.getName(), entity.getTrack());
+
+}}
